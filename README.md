@@ -43,6 +43,7 @@ Main assumptions:
 | Modulation             |                                    DP-QPSK |
 | Symbol rate            |     31.5 $\mathrm{Gbaud}$ per polarization |
 | Raw bit rate           | 126 $\mathrm{Gbit/s}$ before FEC/overheads |
+| Net data rate          |                      100 $\mathrm{Gbit/s}$ |
 | Wavelength             |                      1554.13 $\mathrm{nm}$ |
 | Satellite altitude     |                          530 $\mathrm{km}$ |
 | Design elevation       |                                        15º |
@@ -213,7 +214,7 @@ This captures the reduction in power fluctuations when the received optical fiel
 
 The received complex-baseband spectrum is evaluated after the optical channel impairments and receiver matched filter.
 
-![Received spectrum after matched filter](docs/figures/B08_Rx-Spectrum-after-Matched Filter-AWGN-atmosphere-turbulence-pointing.png)
+![Received spectrum after matched filter](docs/figures/B08_Rx-Spectrum.png)
 
 ---
 
@@ -259,21 +260,23 @@ $$
 
 ## How to run
 
-Open MATLAB in the repository root and run:
+Open MATLAB in the repository root and add the project folders to the path:
+
+```matlab
+startup
+```
+
+Compute the optical link budget:
 
 ```matlab
 LinkBudget_LEO_ESTOL_OP
 ```
 
-to generate the optical link-budget results.
-
-Then run:
+Run the DP-QPSK BER simulation and generate its figures:
 
 ```matlab
 DP_QPSK_FSO
 ```
-
-to generate the DP-QPSK BER simulation results and the associated figures.
 
 The scripts were developed for MATLAB and require functions from the Signal Processing Toolbox and Communications Toolbox.
 
@@ -300,32 +303,6 @@ Recommended toolboxes:
 
 ---
 
-## Suggested repository structure
-
-```text
-hydron-fso-link-sim/
-├── README.md
-├── LinkBudget_LEO_ESTOL_OP.m
-├── DP_QPSK_FSO.m
-├── docs/
-│   ├── thesis/
-│   │   └── MT_Iker_Aldasoro_UC3M.pdf
-│   └── figures/
-│       └── png/
-│           ├── A01_link_budget.png
-│           ├── B01_tx_symbols.png
-│           ├── B03_rrc_frequency_response.png
-│           ├── B04_tx_spectrum.png
-│           ├── B06_hv_vs_mhv_turbulence_profiles.png
-│           ├── B07_lognormal_intensity_pdf.png
-│           ├── B08_rx_spectrum_full_channel.png
-│           ├── B10_constellations.png
-│           └── B11_ber_vs_ebn0.png
-└── .gitignore
-```
-
----
-
 ## Notes on reproducibility
 
 The simulation uses Monte Carlo sampling for the BER and fading-related calculations. For reproducible results, the random seed is fixed inside the MATLAB scripts.
@@ -336,12 +313,7 @@ Some parameters are configured for reasonable execution time. Larger Monte Carlo
 
 ## Author
 
-**Iker Aldasoro Marculeta** 
-MSc Telecommunications Engineering
+**Iker Aldasoro Marculeta**<br>
+MSc Telecommunications Engineering<br>
 Universidad Carlos III de Madrid
 
----
-
-## License
-
-This repository is intended for academic and portfolio use. Check the thesis and repository license before reusing figures, text, or code.
